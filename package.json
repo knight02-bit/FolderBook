@@ -1,0 +1,25 @@
+{
+  "name": "folderbook",
+  "version": "0.1.0",
+  "private": true,
+  "description": "轻量本地项目管理客户端",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:renderer\" \"npm:dev:electron\"",
+    "dev:renderer": "vite",
+    "dev:electron": "wait-on tcp:5173 && electron .",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "electron ."
+  },
+  "dependencies": {
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "concurrently": "^9.1.2",
+    "electron": "^31.7.7",
+    "vite": "^5.4.10",
+    "wait-on": "^8.0.1"
+  }
+}
